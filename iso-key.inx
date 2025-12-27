@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension 
+    xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+
+    <name>Key</name>
+    <id>org.inkscape.iso.key</id>
+
+    <!-- LINKED SCRIPT -->
+    <dependency type="executable" location="inx">iso-key.py</dependency>
+
+    <!-- ====================== -->
+    <!-- GRAPHIC USER INTERFACE -->
+    <!-- ====================== -->
+
+    <!-- Tab 1: General Parameters -->
+    <param name="general_parameters" type="notebook">
+        <page name="general" gui-text="General Parameters">
+            <label appearance="header">Line settings (unit: mm)</label>
+            <param name="thick_line" type="float" min="0.35" max="1.0" precision="2" gui-text="Thick line thickness">0.5</param>
+            <param name="thin_line" type="float" min="0.18" max="0.5" precision="2" gui-text="Thin line thickness">0.25</param>
+            <param name="dashed_length" type="int" min="3" max="6" gui-text="Dashed line length">4</param>
+            <param name="mixed_long_length" type="int" min="10" max="40" gui-text="Mixed line, long line length">20</param>
+
+            <label appearance="header">Appearance</label>
+            <param name="color" type="color" gui-text="Line color" appearance="colorbutton">255</param>
+        </page>
+    </param>
+
+    <!-- Tab 2: Key Settings -->
+    <param name="screw_parameters" type="notebook">
+        <page name="key" gui-text="Key Settings">
+            <param name="screw_type" type="enum" gui-text="Key type">
+                <item value="H">H</item>
+                <item value="CHC">CHC</item>
+            </param>
+
+            <param name="diameter" type="enum" gui-text="Nominal diameter">
+                <item value="M2">M2</item>
+                <item value="M2.5">M2.5</item>
+                <item value="M3">M3</item>
+                <item value="M4">M4</item>
+                <item value="M5">M5</item>
+                <item value="M6">M6</item>
+                <item value="M8">M8</item>
+                <item value="M10">M10</item>
+                <item value="M12">M12</item>
+                <item value="M14">M14</item>
+                <item value="M16">M16</item>
+                <item value="M18">M18</item>
+                <item value="M20">M20</item>
+                <item value="M22">M22</item>
+                <item value="M24">M24</item>
+                <item value="M27">M27</item>
+                <item value="M30">M30</item>
+                <item value="M33">M33</item>
+                <item value="M36">M36</item>
+                <item value="M39">M39</item>
+                <item value="M42">M42</item>
+            </param>
+
+            <param name="screw_length" type="int" gui-text="Key length" min="6" max="200" value="30"/>
+            <param name="thread_length" type="int" gui-text="Thread length" min="4" max="180" value="22"/>
+
+            <param name="draw_axis" type="bool" gui-text="Display axis line" value="true"/>
+            <param name="draw_recess" type="bool" gui-text="Display key head recess" value="true"/>
+            <param name="show_thread" type="bool" gui-text="Display blind threading" value="true"/>
+        </page>
+    </param>
+
+    <!-- MENU -->
+    <effect>
+        <object-type>all</object-type>
+        <effects-menu>
+            <menu-item _name="ISO"/>
+        </effects-menu>
+    </effect>
+
+    <!-- EXECUTION -->
+    <script>
+        <command location="inx" interpreter="python">iso-key.py</command>
+    </script>
+
+</inkscape-extension>
+
